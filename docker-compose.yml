@@ -1,0 +1,18 @@
+# PostgreSQL for InsightFlow. Port 5434 keeps it separate from LeadFlow (5433).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: insightflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insightflow}
+      POSTGRES_DB: insightflow
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - insightflow_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insightflow"]
+      interval: 5s
+      retries: 10
+volumes:
+  insightflow_pg:

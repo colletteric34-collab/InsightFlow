@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dashboard = ["streamlit>=1.40"]
+dashboard = ["streamlit>=1.40", "pandas>=2.2"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]

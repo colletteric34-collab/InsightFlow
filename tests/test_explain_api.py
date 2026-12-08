@@ -73,3 +73,23 @@ def test_api_endpoints(loaded, monkeypatch):
     assert "InsightFlow weekly report" in txt and "Simulated" in txt
     assert c.post("/imports?folder=/etc").status_code == 400
     main.app.dependency_overrides.clear()
+
+
+def test_alerts_endpoint(loaded, monkeypatch):
+    from insightflow import main
+    main.app.dependency_overrides[main.get_db] = lambda: loaded
+    a = TestClient(main.app).get("/alerts").json()
+    main.app.dependency_overrides.clear()
+    assert a["count"] >= 1 and "install jobs" in a["text"]
+
+
+def test_n8n_workflows_are_valid_json():
+    import json, pathlib
+    for f in pathlib.Path("n8n").glob("*.json"):
+        wf = json.loads(f.read_text())
+        names = {n["name"] for n in wf["nodes"]}
+        for src, out in wf["connections"].items():
+            assert src in names
+            for branch in out["main"]:
+                for link in branch:
+                    assert link["node"] in names

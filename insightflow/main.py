@@ -84,3 +84,19 @@ def report(ai: bool = True, db: Session = Depends(get_db)):
 @app.get("/report.txt", response_class=PlainTextResponse)
 def report_txt(ai: bool = True, db: Session = Depends(get_db)):
     return reports.as_text(reports.build(db, with_ai=ai))
+
+
+@app.get("/alerts")
+def alerts(db: Session = Depends(get_db)):
+    """What n8n checks: problems worth a Telegram message right now."""
+    from datetime import datetime, timedelta
+    bad = [a for a in analysis.anomalies(db) if a["good_or_bad"] == "bad"]
+    since = datetime.now() - timedelta(days=1)
+    failed = db.scalars(select(ImportRun).where(ImportRun.status == "failed",
+                                                ImportRun.started_at >= since)).all()
+    lines = [f"- {a['metric'].replace('_', ' ')}: {a['value']:g} ({a['change_pct']:+g}% vs normal "
+             f"{a['normal_avg']:g}, {a['severity']})" for a in bad]
+    lines += [f"- import of {r.kind} failed: {r.error}" for r in failed]
+    return {"count": len(lines),
+            "text": ("🚨 InsightFlow alerts\n" + "\n".join(lines)) if lines else "",
+            "anomalies": bad, "failed_imports": len(failed)}

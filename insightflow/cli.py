@@ -19,6 +19,7 @@ def main(argv=None):
     sub.add_parser("init-db", help="create tables")
     i = sub.add_parser("import", help="validate and load CSV files")
     i.add_argument("--dir", default="data/raw")
+    sub.add_parser("analyze", help="print this week's summary and unusual changes")
     a = p.parse_args(argv)
     setup_logging(settings.log_level)
 
@@ -35,6 +36,13 @@ def main(argv=None):
                 print(f"{kind}: {r.status} read={r.rows_read} loaded={r.rows_loaded} "
                       f"duplicate={r.rows_duplicate} rejected={r.rows_rejected}"
                       + (f" error={r.error}" if r.error else ""))
+
+
+    elif a.cmd == "analyze":
+        import json
+        from insightflow.analysis import summary
+        with dbmod.SessionLocal() as s:
+            print(json.dumps(summary(s), indent=2, default=str))
 
 
 if __name__ == "__main__":

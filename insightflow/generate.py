@@ -4,7 +4,7 @@ Nothing here is real. The numbers follow simple, documented rules so the
 analysis has realistic patterns to find:
   * Seasonality: more jobs in summer (AC) and winter (heating).
   * Weekends are slower.
-  * Scenario (on purpose, for the demo): in the last 14 days, install jobs
+  * Scenario (on purpose, for the demo): in the last 7 days, install jobs
     drop sharply, as if a key installer were out. The anomaly detector
     should catch this. Turn it off with inject_dip=False.
   * A few deliberately broken rows (bad_rows=N) test the validator.
@@ -53,7 +53,7 @@ def generate(out_dir: Path, end: date | None = None, days: int = 365, seed: int 
         base = 9 * _season(d) * (0.55 if d.weekday() >= 5 else 1.0)
         for _ in range(max(0, round(rng.gauss(base, 2)))):
             service = rng.choices(list(SERVICES), [s[0] for s in SERVICES.values()])[0]
-            if inject_dip and service == "install" and (end - d).days < 14 and rng.random() < 0.8:
+            if inject_dip and service == "install" and (end - d).days < 7 and rng.random() < 0.8:
                 continue  # scenario: installs mostly stop in the last 2 weeks
             _, (lo, hi), (clo, chi) = SERVICES[service]
             cancelled = rng.random() < 0.06

@@ -14,10 +14,10 @@
        "looseTypeValidation": true, "options": {}},
      "id": "b1c1a3f0-0002-4a00-9000-000000000003", "name": "Anything Wrong?",
      "type": "n8n-nodes-base.if", "typeVersion": 2.2, "position": [480, -100]},
-    {"parameters": {"chatId": "7400905325", "text": "={{ $json.text }}", "additionalFields": {"appendAttribution": false}},
+    {"parameters": {"chatId": "YOUR_TELEGRAM_CHAT_ID", "text": "={{ $json.text }}", "additionalFields": {"appendAttribution": false}},
      "id": "b1c1a3f0-0002-4a00-9000-000000000004", "name": "Send Alert",
      "type": "n8n-nodes-base.telegram", "typeVersion": 1.2, "position": [720, -120]},
-    {"parameters": {"chatId": "7400905325", "text": "=🚨 InsightFlow is unreachable: {{ $json.error?.message || 'request failed' }}. Is uvicorn running on port 8020?", "additionalFields": {"appendAttribution": false}},
+    {"parameters": {"chatId": "YOUR_TELEGRAM_CHAT_ID", "text": "=🚨 InsightFlow is unreachable: {{ $json.error?.message || 'request failed' }}. Is uvicorn running on port 8020?", "additionalFields": {"appendAttribution": false}},
      "id": "b1c1a3f0-0002-4a00-9000-000000000005", "name": "Alert: InsightFlow Down",
      "type": "n8n-nodes-base.telegram", "typeVersion": 1.2, "position": [480, 120]}
   ],

@@ -9,10 +9,10 @@
      "id": "b1c1a3f0-0001-4a00-9000-000000000002", "name": "Get Weekly Report",
      "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [240, 0],
      "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 5000, "onError": "continueErrorOutput"},
-    {"parameters": {"chatId": "7400905325", "text": "={{ $json.report }}", "additionalFields": {"appendAttribution": false}},
+    {"parameters": {"chatId": "YOUR_TELEGRAM_CHAT_ID", "text": "={{ $json.report }}", "additionalFields": {"appendAttribution": false}},
      "id": "b1c1a3f0-0001-4a00-9000-000000000003", "name": "Send Weekly Report",
      "type": "n8n-nodes-base.telegram", "typeVersion": 1.2, "position": [480, -100]},
-    {"parameters": {"chatId": "7400905325", "text": "=🚨 InsightFlow weekly report failed: {{ $json.error?.message || 'request failed' }}. Is uvicorn running on port 8020?", "additionalFields": {"appendAttribution": false}},
+    {"parameters": {"chatId": "YOUR_TELEGRAM_CHAT_ID", "text": "=🚨 InsightFlow weekly report failed: {{ $json.error?.message || 'request failed' }}. Is uvicorn running on port 8020?", "additionalFields": {"appendAttribution": false}},
      "id": "b1c1a3f0-0001-4a00-9000-000000000004", "name": "Alert: Report Failed",
      "type": "n8n-nodes-base.telegram", "typeVersion": 1.2, "position": [480, 120]}
   ],
